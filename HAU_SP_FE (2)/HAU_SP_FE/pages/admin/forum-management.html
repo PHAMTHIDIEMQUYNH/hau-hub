@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Bài viết - HauHub Admin</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="../../css/reset.css">
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="../../css/layout.css">
+    <link rel="stylesheet" href="../../css/pages/admin.css">
+    <link rel="stylesheet" href="../../css/pages/forum-management.css">
+    
+    <!-- External Libraries -->
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../../assets/images/favicon.ico">
+</head>
+<body class="admin-dashboard">
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="dashboard-sidebar" id="admin-sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg class="logo-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path d="M7 4V20M17 4L7 12L17 20M11 12H7" stroke-linecap="square"></path>
+                    </svg>
+                    <div class="logo-corner"></div>
+                </div>
+                <div class="brand-info">
+                    <h1 class="brand-name">HauHub</h1>
+                    <p class="brand-subtitle">Admin Portal</p>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="admin-dashboard.html" class="nav-link">
+                            <span class="nav-icon material-symbols-outlined">dashboard</span>
+                            <span class="nav-text">Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="user-management.html" class="nav-link">
+                            <span class="nav-icon material-symbols-outlined">group</span>
+                            <span class="nav-text">Người dùng</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="department-management.html" class="nav-link">
+                            <span class="nav-icon material-symbols-outlined">school</span>
+                            <span class="nav-text">Đào tạo</span>
+                        </a>
+                    </li>
+                    <li class="nav-item active">
+                        <a href="forum-management.html" class="nav-link">
+                            <span class="nav-icon material-symbols-outlined">forum</span>
+                            <span class="nav-text">Diễn đàn</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../ai/ai-documents.html" class="nav-link">
+                            <span class="nav-icon material-symbols-outlined">smart_toy</span>
+                            <span class="nav-text">Tài liệu AI</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="system-config.html" class="nav-link">
+                            <span class="nav-icon material-symbols-outlined">settings</span>
+                            <span class="nav-text">Cấu hình</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <img id="adminAvatar" src="https://ui-avatars.com/api/?background=0A2463&color=fff&name=Admin" alt="Admin Avatar">
+                    </div>
+                    <div class="user-info">
+                        <p class="user-name" id="adminName">Admin HauHub</p>
+                        <p class="user-role">System Overseer</p>
+                    </div>
+                    <button class="logout-btn" id="logout-button">
+                        <span class="material-symbols-outlined">logout</span>
+                    </button>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Top Navigation -->
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <div class="logo">
+                        <svg class="logo-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path d="M7 4V20M17 4L7 12L17 20M11 12H7" stroke-linecap="square"></path>
+                        </svg>
+                        <div class="logo-corner"></div>
+                    </div>
+                    <div class="page-header1">
+                        <h2>Quản lý diễn đàn</h2>
+                        <p>Hệ thống kiểm duyệt nội dung</p>
+                    </div>
+                </div>
+                
+                <div class="header-right">
+                    <div class="search-bar">
+                        <span class="material-symbols-outlined search-icon">search</span>
+                        <input type="text" placeholder="Tìm kiếm nhanh hệ thống..." 
+                               class="search-input" id="report-search">
+                    </div>
+                    
+                    <div class="header-actions">
+                        <button class="action-btn notification-btn" id="notifications-btn">
+                            <span class="material-symbols-outlined">notifications</span>
+                            <span class="notification-badge" id="notification-count">0</span>
+                        </button>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+                <!-- Breadcrumbs -->
+                <nav class="breadcrumbs">
+                    <a href="admin-dashboard.html" class="breadcrumb-link">Quản trị viên</a>
+                    <span class="breadcrumb-separator">/</span>
+                    <span class="breadcrumb-current">Quản lý bài viết</span>
+                </nav>
+                
+                <!-- Page Header -->
+                <div class="page-header">
+                    <div class="stats-header-content">
+                        <h1 class="stats-page-title">Quản lý bài viết</h1>
+                        <p class="stats-page-subtitle">
+                            Hệ thống kiểm duyệt nội dung. Quản lý bài viết, xử lý nhanh và đảm bảo môi trường học tập lành mạnh.
+                        </p>
+                    </div>  
+                    <div class="header-actions">
+                        <button class="btn-secondary" id="refresh-reports-btn">
+                            <span class="material-symbols-outlined">refresh</span>
+                            Làm mới danh sách
+                        </button>
+                        <button class="btn-primary" id="export-reports-btn">
+                            <span class="material-symbols-outlined">file_download</span>
+                            Xuất dữ liệu
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="violation-stats-grid">
+                        <div class="violation-stat-card pending">
+                            <div class="violation-stat-header">
+                                <div class="violation-stat-info">
+                                    <p class="violation-stat-label">Chờ duyệt</p>
+                                    <h3 class="violation-stat-value" id="pending-count">0</h3>
+                                </div>
+                                <div class="violation-stat-icon">
+                                    <span class="material-symbols-outlined">pending_actions</span>
+                                </div>
+                            </div>
+                            <div class="violation-stat-footer pending">
+                                <span class="trend-up">Đang tải...</span>
+                            </div>
+                        </div>
+                        
+                        <div class="violation-stat-card resolved">
+                            <div class="violation-stat-header">
+                                <div class="violation-stat-info">
+                                    <p class="violation-stat-label">Đã duyệt</p>
+                                    <h3 class="violation-stat-value" id="resolved-count">0</h3>
+                                </div>
+                                <div class="violation-stat-icon">
+                                    <span class="material-symbols-outlined">verified</span>
+                                </div>
+                            </div>
+                            <div class="violation-stat-footer success">
+                                <span class="trend-up">Đang tải...</span>
+                            </div>
+                        </div>
+                        
+                        <div class="violation-stat-card accuracy">
+                            <div class="violation-stat-header">
+                                <div class="violation-stat-info">
+                                    <p class="violation-stat-label">Tỉ lệ đã duyệt</p>
+                                    <h3 class="violation-stat-value" id="accuracy-rate">0%</h3>
+                                </div>
+                                <div class="violation-stat-icon">
+                                    <span class="material-symbols-outlined">query_stats</span>
+                                </div>
+                            </div>
+                            <div class="violation-stat-footer stable">
+                                <span class="trend-stable">Đang tải...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Main Content Grid -->
+                <div class="reports-content-grid">
+                    <!-- Main Table Section -->
+                    <div class="reports-table-section">
+                        <div class="reports-card">
+                            <!-- Card Header với Filters -->
+                            <div class="reports-card-header">
+                                <h3 class="reports-card-title">Danh sách bài viết</h3>
+                                <div class="reports-filters">
+                                    <select class="reports-filter" id="violation-type-filter">
+                                        <option value="all"> Tất cả</option>
+                                        <option value="pending"> Chờ duyệt</option>
+                                        <option value="approved"> Đã duyệt</option>
+                                        <option value="deleted"> Đã xóa</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <!-- Bảng dữ liệu -->
+                            <div class="reports-table-container">
+                                <table class="reports-table">
+                                    <thead>
+    <tr>
+        <th style="text-align: left;">Nội dung bài viết</th>
+        <th style="text-align: center;">Trạng thái</th>
+        <th style="text-align: center;">ID</th>
+        <th style="text-align: right;">Hành động</th>
+    </tr>
+</thead>
+                                    <tbody id="reports-table-body">
+                                        <tr class="loading-row">
+                                            <td colspan="4" style="text-align: center; padding: 40px;">
+                                                <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+                                                    <span class="material-symbols-outlined" style="animation: spin 1s linear infinite;">refresh</span>
+                                                    <p>Đang tải dữ liệu...</p>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <!-- Phân trang -->
+                            <div class="reports-pagination">
+                                <div class="pagination-info">
+                                    Trang <span class="highlight" id="current-page">1</span> / <span class="highlight" id="total-pages">1</span>
+                                </div>
+                                <div class="pagination-controls">
+                                    <button class="page-btn prev" id="prev-page" disabled>‹</button>
+                                    <span id="pagination-buttons"></span>
+                                    <button class="page-btn next" id="next-page" disabled>›</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Sidebar Section -->
+                    <div class="reports-sidebar">
+                        <!-- Thống kê xu hướng -->
+                        <div class="sidebar-widget">
+                            <div class="widget-header">
+                                <span class="material-symbols-outlined">insights</span>
+                                <h4>Thống kê bài viết</h4>
+                            </div>
+                            <div class="widget-body" id="trends-container">
+                                <div style="text-align: center; padding: 20px;">Đang tải dữ liệu...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Footer -->
+                <footer class="stats-dashboard-footer">
+                    <div class="stats-footer-left">
+                        <span>© HauHub • Hệ thống quản trị HauHub</span>
+                    </div>
+                    <div class="stats-footer-right">
+                        <a href="#" class="stats-footer-link">Trợ giúp</a>
+                    </div>
+                </footer>
+            </div>
+        </main>
+    </div>
+
+    <!-- Report Detail Modal -->
+    <div class="modal" id="report-detail-modal" style="display: none;">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3 class="modal-title">Chi tiết Bài viết</h3>
+                <button class="modal-close" id="close-report-modal">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="modal-body" id="report-detail-content">
+                <!-- Report details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Action Confirmation Modal -->
+    <div class="modal" id="action-modal" style="display: none;">
+        <div class="modal-content small">
+            <div class="modal-header" style="background: #0A2463; color: white; border-radius: 12px 12px 0 0; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center;">
+                <h3 class="modal-title" id="action-modal-title" style="color: white; margin: 0; font-size: 1.25rem;">Xác nhận hành động</h3>
+                <button class="modal-close" id="close-action-modal" style="background: none; border: none; color: white; cursor: pointer;">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="modal-body" style="padding: 24px;">
+                <div class="action-icon" style="text-align: center; margin-bottom: 16px;">
+                    <span class="material-symbols-outlined" id="action-icon" style="font-size: 48px; color: #f59e0b;">warning</span>
+                </div>
+                <p id="action-message" style="text-align: center; margin: 0 0 24px 0; color: #334155; line-height: 1.5;">Bạn có chắc chắn muốn thực hiện hành động này?</p>
+                <div class="modal-actions" style="display: flex; justify-content: center; gap: 12px;">
+                    <button class="btn-secondary" id="cancel-action" style="padding: 8px 24px; border-radius: 8px; background: #f1f5f9; border: 1px solid #e2e8f0; cursor: pointer; font-weight: 500;">Hủy bỏ</button>
+                    <button class="btn-primary" id="confirm-action" style="padding: 8px 24px; border-radius: 8px; background: #0A2463; color: white; border: none; cursor: pointer; font-weight: 500;">Xác nhận</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+
+    <!-- JavaScript Files -->
+    <script type="module" src="./forum-management.js"></script>
+</body>
+</html>

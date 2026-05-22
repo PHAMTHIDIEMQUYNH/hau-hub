@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - HauHub</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="../../css/reset.css">
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="../../css/layout.css">
+    <link rel="stylesheet" href="../../css/pages/admin.css">
+    <link rel="stylesheet" href="../../css/pages/statistics.css">
+    
+    <!-- External Libraries -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Manrope:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../../assets/images/favicon.ico">
+</head>
+<body class="admin-dashboard">
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-header">
+                <div class="logo-section">
+                    <a href="#" class="logo-link group">
+                        <div class="logo">
+                            <svg class="logo-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path d="M7 4V20M17 4L7 12L17 20M11 12H7" stroke-linecap="square"></path>
+                            </svg>
+                            <div class="logo-corner"></div>
+                        </div>
+                    </a>
+                </div>
+                <div class="brand-info">
+                    <h1 class="brand-name">HauHub</h1>
+                    <p class="brand-subtitle">Admin Portal</p>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul class="nav-menu">
+                    <li class="nav-item active">
+                        <a href="../../pages/admin/admin-dashboard.html" class="nav-link">
+                            <span class="nav-icon material-symbols-outlined">dashboard</span>
+                            <span class="nav-text">Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../../pages/admin/user-management.html" class="nav-link">
+                            <span class="nav-icon material-symbols-outlined">group</span>
+                            <span class="nav-text">Người dùng</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../../pages/admin/department-management.html" class="nav-link">
+                            <span class="nav-icon material-symbols-outlined">school</span>
+                            <span class="nav-text">Đào tạo</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../../pages/admin/forum-management.html" class="nav-link">
+                            <span class="nav-icon material-symbols-outlined">forum</span>
+                            <span class="nav-text">Diễn đàn</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../../pages/ai/ai-documents.html" class="nav-link">
+                            <span class="nav-icon material-symbols-outlined">smart_toy</span>
+                            <span class="nav-text">Tài liệu AI</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../../pages/admin/system-config.html" class="nav-link">
+                            <span class="nav-icon material-symbols-outlined">settings</span>
+                            <span class="nav-text">Cấu hình</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <img id="adminAvatar" src="https://ui-avatars.com/api/?background=0A2463&color=fff&name=Admin" alt="Admin Avatar">
+                    </div>
+                    <div class="user-info">
+                        <p class="user-name" id="adminName">Admin HauHub</p>
+                        <p class="user-role">System Overseer</p>
+                    </div>
+                    <button class="logout-btn" id="logoutBtn">
+                        <span class="material-symbols-outlined">logout</span>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Top Navigation -->
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <div class="logo-section">
+                        <a href="#" class="logo-link group">
+                            <div class="logo">
+                                <svg class="logo-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                    <path d="M7 4V20M17 4L7 12L17 20M11 12H7" stroke-linecap="square"></path>
+                                </svg>
+                                <div class="logo-corner"></div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="page-header1">
+                        <h2>Thống kê hệ thống</h2>
+                        <p>Phân tích dữ liệu và hiệu suất toàn hệ thống</p>
+                    </div>
+                </div>
+                
+                <div class="header-right">
+                    <div class="search-bar">
+                        <span class="material-symbols-outlined search-icon">search</span>
+                        <input type="text" placeholder="Tìm kiếm thống kê..." class="search-input" id="stats-search">
+                    </div>
+                    
+                    <div class="header-actions">
+                        <button class="action-btn notification-btn" id="notifications-btn">
+                            <span class="material-symbols-outlined">notifications</span>
+                            <span class="notification-badge" id="notificationBadge">0</span>
+                        </button>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+                <!-- Breadcrumbs -->
+                <nav class="breadcrumbs">
+                    <a href="admin-dashboard.html" class="breadcrumb-link">Quản trị viên</a>
+                    <span class="breadcrumb-separator">/</span>
+                    <span class="breadcrumb-current">Thống kê & Phân tích</span>
+                </nav>
+                
+                <!-- Page Header -->
+                <div class="stats-page-header">
+                    <div class="stats-header-content">
+                        <h1 class="stats-page-title">Bảng điều khiển</h1>
+                        <p class="stats-page-subtitle">
+                            Phân tích dữ liệu thời gian thực và báo cáo hiệu suất toàn diện cho hệ thống HauHub.
+                            Theo dõi tăng trưởng, tối ưu hóa và đưa ra quyết định dựa trên dữ liệu.
+                        </p>
+                    </div>
+                    <div class="stats-header-actions">
+                        <div class="stats-period-selector">
+                            <button class="stats-period-btn active" data-period="today">Hôm nay</button>
+                            <button class="stats-period-btn" data-period="week">7 ngày</button>
+                            <button class="stats-period-btn" data-period="month">Tháng này</button>
+                            <button class="stats-period-btn" data-period="quarter">Quý</button>
+                            <button class="stats-period-btn" data-period="year">Năm nay</button>
+                        </div>
+                        <button class="stats-btn-primary" id="stats-export-report-btn">
+                            <span class="material-symbols-outlined">download</span>
+                            Xuất báo cáo
+                        </button>
+                    </div>
+                </div>
+
+                <!-- KPI Cards -->
+                <div class="stats-kpi-grid">
+                    <div class="stats-kpi-card">
+                        <div class="stats-kpi-header">
+                            <div class="stats-kpi-icon primary">
+                                <span class="material-symbols-outlined">group</span>
+                            </div>
+                            <div class="stats-kpi-trend success" id="usersTrend">+0%</div>
+                        </div>
+                        <div class="stats-kpi-content">
+                            <div class="stats-kpi-value" id="totalUsers">0</div>
+                            <div class="stats-kpi-label">Người dùng hoạt động</div>
+                            <div class="stats-kpi-detail" id="usersDetail">Đang tải...</div>
+                        </div>
+                        <div class="stats-kpi-chart">
+                            <canvas id="stats-users-chart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-kpi-card">
+                        <div class="stats-kpi-header">
+                            <div class="stats-kpi-icon success">
+                                <span class="material-symbols-outlined">forum</span>
+                            </div>
+                            <div class="stats-kpi-trend success" id="postsTrend">+0%</div>
+                        </div>
+                        <div class="stats-kpi-content">
+                            <div class="stats-kpi-value" id="totalPosts">0</div>
+                            <div class="stats-kpi-label">Bài viết mới</div>
+                            <div class="stats-kpi-detail" id="postsDetail">Đang tải...</div>
+                        </div>
+                        <div class="stats-kpi-chart">
+                            <canvas id="stats-posts-chart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-kpi-card">
+                        <div class="stats-kpi-header">
+                            <div class="stats-kpi-icon warning">
+                                <span class="material-symbols-outlined">school</span>
+                            </div>
+                            <div class="stats-kpi-trend warning" id="subjectsTrend">+0%</div>
+                        </div>
+                        <div class="stats-kpi-content">
+                            <div class="stats-kpi-value" id="totalSubjects">0</div>
+                            <div class="stats-kpi-label">Môn học được truy cập</div>
+                            <div class="stats-kpi-detail" id="subjectsDetail">Đang tải...</div>
+                        </div>
+                        <div class="stats-kpi-chart">
+                            <canvas id="stats-courses-chart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-kpi-card">
+                        <div class="stats-kpi-header">
+                            <div class="stats-kpi-icon danger">
+                                <span class="material-symbols-outlined">smart_toy</span>
+                            </div>
+                            <div class="stats-kpi-trend success" id="aiDocsTrend">+0%</div>
+                        </div>
+                        <div class="stats-kpi-content">
+                            <div class="stats-kpi-value" id="totalAiDocs">0</div>
+                            <div class="stats-kpi-label">Tài liệu AI xử lý</div>
+                            <div class="stats-kpi-detail" id="aiDocsDetail">Đang tải...</div>
+                        </div>
+                        <div class="stats-kpi-chart">
+                            <canvas id="stats-ai-docs-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Tables -->
+                <div class="stats-tables-grid">
+                    <!-- Top Users Table -->
+                    <div class="stats-table-card">
+                        <div class="stats-table-header">
+                            <h3 class="stats-table-title">
+                                <span class="material-symbols-outlined">leaderboard</span>
+                                Thống kê người dùng
+                            </h3>
+                            <button class="stats-btn-secondary stats-btn-sm" id="stats-view-all-users">
+                                Xem tất cả
+                            </button>
+                        </div>
+                        <div class="stats-table-container">
+                            <table class="stats-data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Tên</th>
+                                        <th>Vai trò</th>
+                                        <th class="stats-text-center">Bài viết</th>
+                                        <th class="stats-text-center">Tương tác</th>
+                                        <th class="stats-text-right">Điểm</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="activeUsersTableBody">
+                                    <tr>
+                                        <td colspan="5" style="text-align: center;">Đang tải dữ liệu...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- Recent Activity Log -->
+                    <div class="stats-table-card">
+                        <div class="stats-table-header">
+                            <h3 class="stats-table-title">
+                                <span class="material-symbols-outlined">history</span>
+                                Hoạt động gần đây
+                            </h3>
+                            <button class="stats-btn-secondary stats-btn-sm" id="stats-view-all-activity">
+                                Xem nhật ký
+                            </button>
+                        </div>
+                        <div class="stats-activity-list" id="activityList">
+                            <div style="text-align: center; padding: 2rem;">Đang tải hoạt động...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <footer class="stats-dashboard-footer">
+                    <div class="stats-footer-left">
+                        <span>© HauHub • Hệ thống quản trị HauHub</span>
+                    </div>
+                    <div class="stats-footer-right">
+                        <a href="#" class="stats-footer-link">Trợ giúp</a>
+                    </div>
+                </footer>
+            </div>
+        </main>
+    </div>
+
+    <!-- Export Modal -->
+    <div class="stats-modal" id="stats-export-modal" style="display: none;">
+        <div class="stats-modal-content">
+            <div class="stats-modal-header">
+                <h3 class="stats-modal-title">Xuất Báo cáo</h3>
+                <button class="stats-modal-close" id="stats-close-export-modal">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="stats-modal-body">
+                <form id="stats-export-form">
+                    <div class="stats-form-group">
+                        <label class="stats-form-label">Loại báo cáo</label>
+                        <select class="stats-form-select" id="stats-report-type">
+                            <option value="summary">Tổng quan hệ thống</option>
+                            <option value="users">Thống kê người dùng</option>
+                            <option value="activities">Hoạt động người dùng</option>
+                            <option value="performance">Hiệu suất hệ thống</option>
+                            <option value="full">Báo cáo đầy đủ</option>
+                        </select>
+                    </div>
+                    
+                    <div class="stats-form-group">
+                        <label class="stats-form-label">Khoảng thời gian</label>
+                        <div class="stats-date-range">
+                            <input type="date" class="stats-form-input" id="stats-start-date">
+                            <span class="stats-date-separator">đến</span>
+                            <input type="date" class="stats-form-input" id="stats-end-date">
+                        </div>
+                    </div>
+                    
+                    <div class="stats-form-group">
+                        <label class="stats-form-label">Định dạng</label>
+                        <div class="stats-format-options">
+                            <label class="stats-format-option">
+                                <input type="radio" name="stats-format" value="pdf" checked>
+                                <span class="stats-format-icon">
+                                    <span class="material-symbols-outlined">picture_as_pdf</span>
+                                </span>
+                                <span class="stats-format-label">PDF</span>
+                            </label>
+                            <label class="stats-format-option">
+                                <input type="radio" name="stats-format" value="excel">
+                                <span class="stats-format-icon">
+                                    <span class="material-symbols-outlined">table_chart</span>
+                                </span>
+                                <span class="stats-format-label">Excel</span>
+                            </label>
+                            <label class="stats-format-option">
+                                <input type="radio" name="stats-format" value="csv">
+                                <span class="stats-format-icon">
+                                    <span class="material-symbols-outlined">table_rows</span>
+                                </span>
+                                <span class="stats-format-label">CSV</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-form-group">
+                        <label class="stats-form-label">Chu kỳ tự động (tuỳ chọn)</label>
+                        <select class="stats-form-select" id="stats-schedule-frequency">
+                            <option value="">Không lập lịch</option>
+                            <option value="daily">Hàng ngày</option>
+                            <option value="weekly">Hàng tuần</option>
+                            <option value="monthly">Hàng tháng</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="stats-modal-actions">
+                <button class="stats-btn-secondary" id="stats-cancel-export">Hủy</button>
+                <button class="stats-btn-primary" id="stats-confirm-export">
+                    <span class="material-symbols-outlined">download</span>
+                    Tạo báo cáo
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script type="module" src="../../js/components/modal.js"></script>
+    <script type="module" src="../../js/components/notification.js"></script>
+    <script src="./admin-dashboard.js"></script>
+</body>
+</html>

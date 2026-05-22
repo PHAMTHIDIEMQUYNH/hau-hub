@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html class="light" lang="vi">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>HAU HUB - Diễn đàn thảo luận</title>
+
+    <!-- CSS Global -->
+    <link rel="stylesheet" href="../../css/reset.css">
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/layout.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Forum CSS -->
+    <link rel="stylesheet" href="./forum.css">
+    
+    <style>
+        /* SỬA FONT CHO TOÀN BỘ MODAL TẠO BÀI VIẾT */
+        #createPostModal,
+        #createPostModal .modal-container,
+        #createPostModal .modal-header h1,
+        #createPostModal .modal-header p,
+        #createPostModal .form-label,
+        #createPostModal .form-select,
+        #createPostModal .post-type-btn,
+        #createPostModal .post-title-input,
+        #createPostModal .post-content,
+        #createPostModal .attachment-area h3,
+        #createPostModal .attachment-area p,
+        #createPostModal .tag-btn,
+        #createPostModal .draft-status,
+        #createPostModal .secondary-btn,
+        #createPostModal .primary-btn {
+            font-family: 'Inter', 'Space Grotesk', system-ui, -apple-system, sans-serif !important;
+        }
+        
+        /* Đảm bảo icon font không bị ảnh hưởng */
+        #createPostModal .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined' !important;
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-[#0d131b] min-h-screen font-display">
+
+    <!-- Header sẽ được inject bởi JS -->
+    <header></header>
+
+    <!-- ============================================ -->
+    <!-- MODAL TẠO BÀI VIẾT MỚI (CREATE POST MODAL) -->
+    <!-- ============================================ -->
+     <div id="createPostModal" class="modal-overlay hidden">
+        <div class="modal-container">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <h1>Tạo Bài Viết Mới</h1>
+                    <p>Lưu bản nháp tự động lúc <span id="draftTime">10:45</span></p>
+                </div>
+                <button class="modal-close-btn" id="closeModalBtn">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+
+            <div class="modal-content">
+                <form class="create-post-form" id="createPostForm">
+                    <!-- Chọn chuyên mục và phân loại -->
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Chuyên mục đăng bài</label>
+                            <div class="relative">
+                                <select class="form-select" id="postCategory">
+                                    <option value="all">Toàn trường</option>
+                                    <option selected value="arch">Khoa Kiến trúc</option>
+                                    <option value="plan">Khoa Quy hoạch</option>
+                                    <option value="civil">Khoa Xây dựng</option>
+                                    <option value="art">Khoa Mỹ thuật công nghiệp</option>
+                                </select>
+                                <span class="material-symbols-outlined select-icon">expand_more</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phân loại</label>
+                            <div class="flex gap-2">
+                                <button class="post-type-btn active" type="button" data-type="discussion">Thảo luận</button>
+                                <button class="post-type-btn" type="button" data-type="project">Chia sẻ đồ án</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tiêu đề bài viết -->
+                    <div class="pt-4">
+                        <input class="post-title-input" type="text" id="postTitle" placeholder="Tiêu đề bài viết..."/>
+                    </div>
+
+                    <!-- Thanh công cụ soạn thảo -->
+                    <div class="editor-toolbar">
+                        <button class="toolbar-btn" type="button" data-tool="bold">
+                            <span class="material-symbols-outlined">format_bold</span>
+                        </button>
+                        <button class="toolbar-btn" type="button" data-tool="italic">
+                            <span class="material-symbols-outlined">format_italic</span>
+                        </button>
+                        <button class="toolbar-btn" type="button" data-tool="list">
+                            <span class="material-symbols-outlined">format_list_bulleted</span>
+                        </button>
+                        <div class="toolbar-divider"></div>
+                        <button class="toolbar-btn" type="button" data-tool="quote">
+                            <span class="material-symbols-outlined">format_quote</span>
+                        </button>
+                        <button class="toolbar-btn" type="button" data-tool="link">
+                            <span class="material-symbols-outlined">link</span>
+                        </button>
+                        <button class="toolbar-btn active" type="button" data-tool="image">
+                            <span class="material-symbols-outlined">image</span>
+                        </button>
+                        <div class="flex-1"></div>
+                    </div>
+
+                    <!-- Nội dung bài viết -->
+                    <textarea class="post-content" id="postContent" placeholder="Chia sẻ kiến thức hoặc đồ án của bạn tại đây..."></textarea>
+
+                    <!-- Khu vực đính kèm file -->
+                    <div class="attachment-area" id="attachmentArea">
+                        <div class="upload-icon">
+                            <span class="material-symbols-outlined">cloud_upload</span>
+                        </div>
+                        <h3>Đính kèm tệp/hình ảnh</h3>
+                        <p>Tải lên bản vẽ, sơ đồ (JPG, PNG, PDF up to 20MB)</p>
+                        <input type="file" id="fileUpload" class="hidden" multiple accept=".jpg,.jpeg,.png,.pdf">
+                    </div>
+
+                    <!-- Thẻ tags -->
+                    <div class="tags-section">
+                        <label class="form-label">Thẻ (Tags)</label>
+                        <div class="tags-container">
+                            <button class="tag-btn active" type="button" data-tag="DoAn">
+                                <span>#DoAn</span>
+                                <span class="material-symbols-outlined">close</span>
+                            </button>
+                            <button class="tag-btn active" type="button" data-tag="KienThuc">
+                                <span>#KienThuc</span>
+                                <span class="material-symbols-outlined">close</span>
+                            </button>
+                            <button class="tag-btn" type="button" data-tag="GopY">#GopY</button>
+                            <button class="tag-btn add-tag" type="button" id="addTagBtn">
+                                <span class="material-symbols-outlined">add</span>
+                                <span>Thêm thẻ</span>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="modal-footer">
+                <div class="draft-status">
+                    <span class="material-symbols-outlined">check_circle</span>
+                    <span>Bản nháp đã được lưu</span>
+                </div>
+                <div class="footer-buttons">
+                    <button class="secondary-btn" type="button" id="saveDraftBtn">Lưu bản nháp</button>
+                    <button class="primary-btn" type="button" id="submitPostBtn">Đăng bài</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- NỘI DUNG CHÍNH CỦA TRANG FORUM -->
+    <!-- ============================================ -->
+    <main class="forum-main">
+        <!-- Left Sidebar - Danh mục -->
+        <aside class="forum-sidebar-left">
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">Danh mục</h3>
+                <nav class="sidebar-nav">
+                    <a href="#" class="sidebar-link active" data-category="all">
+                        <span class="material-symbols-outlined">public</span>
+                        <span>Tất cả</span>
+                    </a>
+                    <a href="#" class="sidebar-link" data-category="trending">
+                        <span class="material-symbols-outlined">trending_up</span>
+                        <span>Xu hướng</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">Khoa</h3>
+                <nav class="sidebar-nav">
+                    <a href="#" class="sidebar-link" data-faculty="arch">
+                        <span class="material-symbols-outlined">domain</span>
+                        <span>Kiến trúc</span>
+                    </a>
+                    <a href="#" class="sidebar-link" data-faculty="plan">
+                        <span class="material-symbols-outlined">map</span>
+                        <span>Quy hoạch</span>
+                    </a>
+                    <a href="#" class="sidebar-link" data-faculty="civil">
+                        <span class="material-symbols-outlined">engineering</span>
+                        <span>Xây dựng</span>
+                    </a>
+                    <a href="#" class="sidebar-link" data-faculty="interior">
+                        <span class="material-symbols-outlined">chair</span>
+                        <span>Nội thất</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="pro-tips">
+                <p class="tips-title">💡 HauHub Tips</p>
+                <p class="tips-content">Sử dụng tag #diagram để chia sẻ ý đồ thiết kế của bạn.</p>
+            </div>
+        </aside>
+
+        <!-- Main Feed - Danh sách bài viết -->
+        <section class="forum-feed">
+            <div class="feed-header">
+                <div class="feed-header-left">
+                    <div class="filter-chips">
+                        <button class="filter-chip active" data-filter="all">Tất cả</button>
+                        <button class="filter-chip" data-filter="graduation">Đồ án TN</button>
+                        <button class="filter-chip" data-filter="material">Vật liệu</button>
+                        <button class="filter-chip" data-filter="theory">Lý thuyết</button>
+                    </div>
+                    <div class="sort-control">
+                        <span>Sắp xếp:</span>
+                        <button class="sort-btn" id="sortBtn">
+                            Mới nhất <span class="material-symbols-outlined">expand_more</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- NÚT TẠO BÀI VIẾT MỚI - Desktop -->
+                <button class="create-post-btn-desktop" id="createPostBtnDesktop">
+                    <span class="material-symbols-outlined">add_circle</span>
+                    <span>Tạo bài viết mới</span>
+                </button>
+            </div>
+
+            <!-- ========== THANH TÌM KIẾM - THÊM MỚI ========== -->
+            <div class="search-bar-container" style="margin-bottom: 1.5rem;">
+                <div class="search-bar" style="display: flex; align-items: center; background: #f1f5f9; border-radius: 40px; padding: 0.25rem 0.5rem; border: 1px solid #e2e8f0;">
+                    <span class="material-symbols-outlined" style="color: #64748b; margin-left: 0.75rem;">search</span>
+                    <input type="text" id="searchInput" placeholder="Tìm kiếm bài viết theo tiêu đề hoặc nội dung..." 
+                           style="flex: 1; border: none; background: transparent; padding: 0.75rem 1rem; font-size: 0.875rem; outline: none; font-family: inherit;">
+                    <button id="searchButton" style="background: #0A2463; border: none; border-radius: 40px; cursor: pointer; padding: 0.5rem 1.25rem; color: white; display: flex; align-items: center; gap: 0.5rem; font-weight: 500; font-size: 0.875rem;">
+                        <span class="material-symbols-outlined" style="font-size: 1.125rem;">search</span>
+                        <span>Tìm kiếm</span>
+                    </button>
+                </div>
+            </div>
+            <!-- ========== KẾT THÚC THANH TÌM KIẾM ========== -->
+
+            <div id="postsContainer">
+                <!-- Bài viết sẽ được load từ JS -->
+                <div class="loading-indicator" style="text-align: center; padding: 3rem;">
+                    <span class="material-symbols-outlined animate-spin">refresh</span>
+                    <p>Đang tải bài viết...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Sidebar - Xu hướng và thành viên nổi bật -->
+        <aside class="forum-sidebar-right">
+            <div class="trending-board">
+                <h3>
+                    <span class="material-symbols-outlined">analytics</span>
+                    Xu hướng thảo luận
+                </h3>
+                <div class="trending-list" id="trendingList">
+                    <div class="loading-trending" style="text-align: center; padding: 1rem;">
+                        <span class="material-symbols-outlined animate-spin">refresh</span>
+                        <p>Đang tải...</p>
+                    </div>
+                </div>
+            </div>
+
+            
+        </aside>
+    </main>
+
+    <!-- Footer sẽ được inject bởi JS -->
+    <footer></footer>
+
+    <!-- AI Chat Widget -->
+    <div id="ai-chat-widget"></div>
+
+    <!-- Mobile FAB - Nút tạo bài viết trên mobile -->
+    <button class="fab-mobile" id="mobileFabBtn">
+        <span class="material-symbols-outlined">edit</span>
+    </button>
+
+    <!-- Scripts -->
+    <script type="module">
+        import { Header } from '../../js/components/header.js';
+        import { Footer } from '../../js/components/footer.js';
+        import { AIChatWidget } from '../../js/components/chat-widget.js';
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('Initializing forum...');
+            new Header();
+            new Footer();
+            new AIChatWidget();
+        });
+    </script>
+    <script type="module" src="./forum.js"></script>
+
+</body>
+</html>

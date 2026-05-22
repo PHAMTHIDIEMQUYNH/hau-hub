@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập - HauHub</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="../../css/reset.css">
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/layout.css">
+    <link rel="stylesheet" href="./login.css">
+    
+    <!-- External Libraries -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Merriweather:ital,wght@0,400;0,700;1,400&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+</head>
+<body class="login-page">
+    <div class="login-container">
+        <div class="login-wrapper">
+            <!-- Left Panel - Chỉ ảnh logo bao trọn, bo tròn góc -->
+            <section class="login-left-panel">
+                <div class="logo-fullscreen">
+                    <img src="../../assets/images/logo1.jpg" alt="Trường Đại học Kiến trúc Hà Nội" class="logo-fullscreen-img">
+                </div>
+            </section>
+            
+            <!-- Right Panel - Login Form (GIỮ NGUYÊN) -->
+            <section class="login-right-panel">
+                <div class="login-form-container">
+                    <div class="back-to-index">
+                        <a href="../index.html" class="back-link">
+                            <span class="material-symbols-outlined">arrow_back</span>
+                            <span>Quay lại trang chủ</span>
+                        </a>
+                    </div>
+                    
+                    <header class="login-header">
+                        <h2 class="login-title">Đăng nhập</h2>
+                        <p class="login-subtitle">HAU HUB</p>
+                    </header>
+                    
+                    <form id="loginForm" class="login-form" action="#" method="POST">
+                        <div class="form-section">
+                            <label class="form-section-label">
+                                <span class="label-text">Bạn là ?</span>
+                            </label>
+                            
+                            <div class="role-selection-grid">
+                                <button type="button" class="role-btn active" data-role="student">
+                                    <span class="material-symbols-outlined role-icon">school</span>
+                                    <span class="role-text">Sinh viên</span>
+                                </button>
+                                
+                                <button type="button" class="role-btn" data-role="teacher">
+                                    <span class="material-symbols-outlined role-icon">architecture</span>
+                                    <span class="role-text">Giảng viên</span>
+                                </button>
+                                
+                                <button type="button" class="role-btn" data-role="admin">
+                                    <span class="material-symbols-outlined role-icon">admin_panel_settings</span>
+                                    <span class="role-text">Quản trị</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="form-inputs">
+                            <div class="input-group">
+                                <label for="username" class="input-label">Mã định danh / ID</label>
+                                <input type="text" 
+                                       id="username" 
+                                       name="username" 
+                                       class="input-academic" 
+                                       placeholder="Ví dụ: 205106..." 
+                                       required>
+                                <div class="input-error" id="usernameError"></div>
+                            </div>
+                            
+                           <div class="input-group">
+                                 <label for="password" class="input-label">Mật khẩu / PASSWORD</label>
+                                 <div class="password-input-wrapper">
+                                  <input type="password" 
+                                  id="password" 
+                                   name="password" 
+                                   class="input-academic password-input" 
+                                      placeholder="••••••••" 
+                                   required>
+                                  <button type="button" 
+                                   class="password-toggle" 
+                                   id="passwordToggle"
+                                   aria-label="Hiển thị mật khẩu">
+                                <span class="material-symbols-outlined toggle-icon">visibility_off</span>
+                                 </button>
+                                </div>
+                               <div class="input-error" id="passwordError"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-options">
+                            <label class="remember-me">
+                                <input type="checkbox" id="remember" name="remember">
+                                <span class="checkbox-custom"></span>
+                                <span class="remember-text">Nhớ mật khẩu</span>
+                            </label>
+                            
+                            <a href="forgot-password.html" class="forgot-password">Quên mật khẩu?</a>
+                        </div>
+                        
+                        <button type="submit" class="btn-login" id="loginBtn">
+                            <span class="btn-text">Đăng nhập</span>
+                            <div class="btn-loader hidden" id="loginLoader"></div>
+                        </button>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </div>
+    
+    <!-- JavaScript Files (GIỮ NGUYÊN) -->
+    <script src="../../js/utils/auth.js"></script>
+    <script src="../../js/utils/form-validation.js"></script>
+    <script src="../../js/services/auth-service.js"></script>
+    <script src="./login.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+services:
+  backend:
+    build: ./asupportHAU/supportHAU
+    container_name: hau_backend
+    expose:
+      - "8081"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql-container:3306/supportHAU1?useSSL=false&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: 123456
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+  ai-service:
+    build: ./rag_chatbot/rag_chatbot
+    container_name: hau_ai
+    expose:
+      - "8082"
+    environment:
+      DB_HOST: mysql-container
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: 123456
+      DB_DATABASE: supportHAU1
+    volumes:
+      - ./rag_chatbot/rag_chatbot/hau_vector:/app/hau_vector
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+  frontend:
+    image: nginx:alpine
+    container_name: hau_frontend
+    volumes:
+      - "./HAU_SP_FE (2)/HAU_SP_FE:/usr/share/nginx/html"
+      - "./frontend-nginx.conf:/etc/nginx/conf.d/default.conf:ro"
+    expose:
+      - "80"
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:alpine
+    container_name: hau_nginx
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - backend
+      - ai-service
+      - frontend
+    restart: unless-stopped
+
+networks:
+  default:
+    external:
+      name: hau_network

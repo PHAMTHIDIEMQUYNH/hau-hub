@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Người dùng - HauHub Admin</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="../../css/reset.css">
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="../../css/layout.css">
+    <link rel="stylesheet" href="../../css/pages/admin.css">
+    
+    <!-- External Libraries -->
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+</head>
+<body class="admin-dashboard">
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="dashboard-sidebar" id="admin-sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg class="logo-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path d="M7 4V20M17 4L7 12L17 20M11 12H7" stroke-linecap="square"></path>
+                    </svg>
+                    <div class="logo-corner"></div>
+                </div>
+                <div class="brand-info">
+                    <h1 class="brand-name">HauHub</h1>
+                    <p class="brand-subtitle">Admin Portal</p>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="admin-dashboard.html" class="nav-link">
+                            <span class="nav-icon material-symbols-outlined">dashboard</span>
+                            <span class="nav-text">Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item active">
+                        <a href="user-management.html" class="nav-link">
+                            <span class="nav-icon material-symbols-outlined">group</span>
+                            <span class="nav-text">Người dùng</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="department-management.html" class="nav-link">
+                            <span class="nav-icon material-symbols-outlined">school</span>
+                            <span class="nav-text">Đào tạo</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="forum-management.html" class="nav-link">
+                            <span class="nav-icon material-symbols-outlined">forum</span>
+                            <span class="nav-text">Diễn đàn</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../ai/ai-documents.html" class="nav-link">
+                            <span class="nav-icon material-symbols-outlined">smart_toy</span>
+                            <span class="nav-text">Tài liệu AI</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="system-config.html" class="nav-link">
+                            <span class="nav-icon material-symbols-outlined">settings</span>
+                            <span class="nav-text">Cấu hình</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <img id="adminAvatar" src="https://ui-avatars.com/api/?background=0A2463&color=fff&name=Admin" alt="Admin Avatar">
+                    </div>
+                    <div class="user-info">
+                        <p class="user-name" id="adminName">Admin HauHub</p>
+                        <p class="user-role">System Overseer</p>
+                    </div>
+                    <button class="logout-btn" id="logout-button">
+                        <span class="material-symbols-outlined">logout</span>
+                    </button>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Top Navigation -->
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <div class="logo">
+                        <svg class="logo-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path d="M7 4V20M17 4L7 12L17 20M11 12H7" stroke-linecap="square"></path>
+                        </svg>
+                        <div class="logo-corner"></div>
+                    </div>
+                    <div class="page-header1">
+                        <h2>Quản lý người dùng</h2>
+                        <p>Quản lý thông tin người dùng và quyền truy cập</p>
+                    </div>
+                </div>
+                
+                <div class="header-right">
+                    <div class="search-bar">
+                        <span class="material-symbols-outlined search-icon">search</span>
+                        <input type="text" placeholder="Tìm mã số, tên..." 
+                               class="search-input" id="user-search">
+                    </div>
+                    
+                    <div class="header-actions">
+                        <button class="action-btn notification-btn" id="notifications-btn">
+                            <span class="material-symbols-outlined">notifications</span>
+                            <span class="notification-badge" id="notification-count">0</span>
+                        </button>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+                <!-- Breadcrumbs -->
+                <nav class="breadcrumbs">
+                    <a href="admin-dashboard.html" class="breadcrumb-link">Quản trị viên</a>
+                    <span class="breadcrumb-separator">/</span>
+                    <span class="breadcrumb-current">Dữ liệu người dùng</span>
+                </nav>
+                
+                <!-- Page Header -->
+                <div class="page-header">
+                    <div class="stats-header-content">
+                        <h1 class="stats-page-title">Quản lý người dùng</h1>
+                        <p class="stats-page-subtitle">
+                            Hệ thống quản lý định danh tập trung. 
+                            Đảm bảo tính chính xác và bảo mật thông tin học thuật theo tiêu chuẩn kiến trúc hiện đại.
+                        </p>
+                    </div>  
+                    <div class="header-actions">
+                        <button class="btn-secondary" id="export-data-btn">
+                            <span class="material-symbols-outlined">file_download</span>
+                            Xuất dữ liệu
+                        </button>
+                        <button class="btn-primary" id="add-user-btn">
+                            <span class="material-symbols-outlined">person_add</span>
+                            Thêm tài khoản
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Stats Overview -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div>
+                                <p class="stat-label">Tổng người dùng</p>
+                                <h3 class="stat-value" id="total-users">0</h3>
+                            </div>
+                            <span class="stat-icon">
+                                <span class="material-symbols-outlined">group</span>
+                            </span>
+                        </div>
+                        <div class="stat-trend success" id="totalUsersTrend">Đang tải...</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div>
+                                <p class="stat-label">Đang hoạt động</p>
+                                <h3 class="stat-value" id="active-users">0</h3>
+                            </div>
+                            <span class="stat-icon">
+                                <span class="material-symbols-outlined">bolt</span>
+                            </span>
+                        </div>
+                        <div class="stat-trend success" id="activeUsersTrend">Đang tải...</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div>
+                                <p class="stat-label">Chờ phê duyệt</p>
+                                <h3 class="stat-value" id="pending-users">0</h3>
+                            </div>
+                            <span class="stat-icon">
+                                <span class="material-symbols-outlined">hourglass_top</span>
+                            </span>
+                        </div>
+                        <div class="stat-trend warning" id="pendingUsersTrend">Đang tải...</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div>
+                                <p class="stat-label">Tài khoản khóa</p>
+                                <h3 class="stat-value" id="locked-users">0</h3>
+                            </div>
+                            <span class="stat-icon">
+                                <span class="material-symbols-outlined">block</span>
+                            </span>
+                        </div>
+                        <div class="stat-trend stable" id="lockedUsersTrend">Đang tải...</div>
+                    </div>
+                </div>
+                
+                <!-- User Management Table -->
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="card-title">Danh sách Người dùng</h3>
+                        <div class="card-filters">
+                            <div class="filter-group">
+                                <label class="filter-label">Phân loại</label>
+                                <select class="filter-select" id="user-type-filter">
+                                    <option value="all">Tất cả đối tượng</option>
+                                    <option value="student">Sinh viên</option>
+                                    <option value="teacher">Giảng viên</option>
+                                    <option value="admin">Quản trị</option>
+                                </select>
+                            </div>
+                            
+                            <div class="filter-group">
+                                <label class="filter-label">Trạng thái</label>
+                                <select class="filter-select" id="user-status-filter">
+                                    <option value="all">Tất cả trạng thái</option>
+                                    <option value="active">Hoạt động</option>
+                                    <option value="locked">Bị khóa</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Mã định danh</th>
+                                    <th>Thông tin nhân sự</th>
+                                    <th>Phân quyền</th>
+                                    <th>Trạng thái</th>
+                                    <th class="text-center">Ngày khởi tạo</th>
+                                    <th class="text-right">Hành động</th>
+                                </tr>
+                            </thead>
+                            <tbody id="users-table-body">
+                                <tr class="loading-row">
+                                    <td colspan="6" style="text-align: center; padding: 40px;">
+                                        <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+                                            <span class="material-symbols-outlined" style="animation: spin 1s linear infinite;">refresh</span>
+                                            <p>Đang tải dữ liệu...</p>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="table-footer">
+                        <div class="pagination-info">
+                            Kết quả: <span class="highlight" id="pagination-start">0</span> - <span id="pagination-end">0</span> / <span id="pagination-total">0</span>
+                        </div>
+                        <div class="table-controls">
+                            <div class="rows-per-page">
+                                <label>Hàng mỗi trang:</label>
+                                <select class="rows-select" id="rows-per-page">
+                                    <option value="10">10</option>
+                                    <option value="25">25</option>
+                                    <option value="50">50</option>
+                                </select>
+                            </div>
+                            <div class="pagination">
+                                <button class="pagination-btn prev" id="prev-page" disabled>
+                                    <span class="material-symbols-outlined">chevron_left</span>
+                                </button>
+                                <span id="pagination-buttons"></span>
+                                <button class="pagination-btn next" id="next-page" disabled>
+                                    <span class="material-symbols-outlined">chevron_right</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bottom Content Grid -->
+                <div class="academic-content-grid">
+                    <!-- Role Structure -->
+                    <div class="academic-content-card">
+                        <div class="academic-card-header">
+                            <h3 class="academic-card-title">Cấu trúc phân quyền học thuật</h3>
+                        </div>
+                        <div class="academic-card-body">
+                            <p class="academic-card-description">
+                                Hệ thống phân tầng dựa trên kiến trúc quản lý tập trung, đảm bảo tính minh bạch và bảo mật dữ liệu giữa các khoa chuyên môn.
+                            </p>
+                            <div class="academic-role-stats">
+                                <div class="academic-role-stat-item">
+                                    <span class="academic-role-icon">
+                                        <span class="material-symbols-outlined">school</span>
+                                    </span>
+                                    <div class="academic-role-info">
+                                        <div class="academic-role-count" id="academic-student-count">0</div>
+                                        <div class="academic-role-label">Sinh viên</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="academic-role-stat-item">
+                                    <span class="academic-role-icon">
+                                        <span class="material-symbols-outlined">work</span>
+                                    </span>
+                                    <div class="academic-role-info">
+                                        <div class="academic-role-count" id="academic-teacher-count">0</div>
+                                        <div class="academic-role-label">Giảng viên</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="academic-role-stat-item">
+                                    <span class="academic-role-icon">
+                                        <span class="material-symbols-outlined">admin_panel_settings</span>
+                                    </span>
+                                    <div class="academic-role-info">
+                                        <div class="academic-role-count" id="academic-admin-count">0</div>
+                                        <div class="academic-role-label">Quản trị viên</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Pending Approvals -->
+                    <div class="academic-content-card urgent">
+                        <div class="academic-card-header">
+                            <h3 class="academic-card-title">
+                                <span class="material-symbols-outlined">notifications_active</span>
+                                Hàng đợi phê duyệt
+                            </h3>
+                        </div>
+                        <div class="academic-card-body">
+                            <p class="academic-card-description">
+                                Hiện có <span class="academic-highlight" id="pending-count">0</span> yêu cầu cấp quyền tài khoản mới đang chờ xử lý.
+                            </p>
+                            <button class="academic-btn-primary full-width" id="academic-review-pending-btn">
+                                Kiểm duyệt ngay
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Footer -->
+                <footer class="stats-dashboard-footer">
+                    <div class="stats-footer-left">
+                        <span>© HauHub • Hệ thống quản trị HauHub</span>
+                    </div>
+                    <div class="stats-footer-right">
+                        <a href="#" class="stats-footer-link">Trợ giúp</a>
+                    </div>
+                </footer>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add User Modal -->
+    <div class="modal" id="add-user-modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Thêm Người dùng Mới</h3>
+                <button class="modal-close" id="close-modal">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <form id="user-form" class="modal-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Loại tài khoản *</label>
+                        <select class="form-select" id="user-type" required>
+                            <option value="">Chọn loại tài khoản</option>
+                            <option value="student">Sinh viên</option>
+                            <option value="teacher">Giảng viên</option>
+                            <option value="admin">Quản trị viên</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Khoa/Phòng *</label>
+                        <select class="form-select" id="user-department" required>
+                            <option value="">Chọn khoa/phòng</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Họ và tên *</label>
+                        <input type="text" class="form-input" id="user-name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Mã số *</label>
+                        <input type="text" class="form-input" id="user-code" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Email *</label>
+                        <input type="email" class="form-input" id="user-email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Số điện thoại</label>
+                        <input type="tel" class="form-input" id="user-phone">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Mật khẩu mặc định</label>
+                        <div class="password-field">
+                            <input type="text" class="form-input" id="user-password" value="HauHub@2024" readonly>
+                            <button type="button" class="copy-password" id="copy-password">
+                                <span class="material-symbols-outlined">content_copy</span>
+                            </button>
+                        </div>
+                        <small class="form-hint">Người dùng sẽ được yêu cầu đổi mật khẩu lần đầu đăng nhập</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Trạng thái *</label>
+                        <select class="form-select" id="user-status" required>
+                            <option value="active">Hoạt động</option>
+                            <option value="pending">Chờ phê duyệt</option>
+                            <option value="locked">Tạm khóa</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Ghi chú</label>
+                    <textarea class="form-textarea" id="user-notes" rows="2"></textarea>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" id="cancel-form">Hủy</button>
+                    <button type="submit" class="btn-primary">Tạo tài khoản</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- User Detail Modal -->
+    <div class="modal" id="user-detail-modal" style="display: none;">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3 class="modal-title">Chi tiết Người dùng</h3>
+                <button class="modal-close" id="close-detail-modal">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="modal-body" id="user-detail-content">
+                <!-- User details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- CSS animation for loading spinner -->
+    <style>
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+
+    <!-- JavaScript Files -->
+    <script type="module" src="./user-management.js"></script>
+</body>
+</html>

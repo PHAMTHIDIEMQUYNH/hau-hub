@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html class="light" lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Học tập | HauHub</title>
+
+    <!-- CSS Global -->
+    <link rel="stylesheet" href="../../css/reset.css">
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/layout.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="./class-management.css">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+    
+    <!-- Page CSS -->
+    <link rel="stylesheet" href="./class-management.css">
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-[#0d131b] min-h-screen font-display">
+
+    <!-- Header sẽ được inject bởi JS -->
+    <header></header>
+
+    <!-- ============================================ -->
+    <!-- MAIN CONTENT - QUẢN LÝ HỌC TẬP -->
+    <!-- ============================================ -->
+    <main class="learning-main">
+        <!-- Left Sidebar - Danh mục (CHỈ GIỮ "LỚP CỦA TÔI") -->
+        <aside class="learning-sidebar-left">
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">Học tập</h3>
+                <nav class="sidebar-nav">
+                    <a href="#" class="sidebar-link active" data-tab="my-learning">
+                        <span class="material-symbols-outlined">school</span>
+                        <span>Lớp của tôi</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="pro-tips">
+                <p class="tips-title">💡 HauHub Tips</p>
+                <p class="tips-content">Theo dõi lịch học và bài tập trên lớp đầy đủ nhé!</p>
+            </div>
+        </aside>
+
+        <!-- Main Feed - Nội dung chính -->
+        <section class="learning-feed">
+            <div class="feed-header">
+                <div class="feed-header-left">
+                    <div class="filter-chips" id="filterChips" style="display: none;">
+                        <!-- Ẩn filter chips vì không cần với lớp của tôi -->
+                    </div>
+                    <div class="sort-control" style="display: none;">
+                        <!-- Ẩn sort control -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nội dung động -->
+            <div id="dynamicContent">
+                <div class="loading-indicator">
+                    <span class="material-symbols-outlined animate-spin">refresh</span>
+                    <p>Đang tải dữ liệu...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Sidebar - Thống kê -->
+        <aside class="learning-sidebar-right">
+            <div class="stats-board">
+                <h3>
+                    <span class="material-symbols-outlined">analytics</span>
+                    Thống kê học tập
+                </h3>
+                <div class="stats-list">
+                    <div class="stat-item">
+                        <span class="stat-label">Tổng số lớp</span>
+                        <span class="stat-value" id="totalClasses">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Tổng tín chỉ</span>
+                        <span class="stat-value" id="totalCredits">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Lịch học</span>
+                        <span class="stat-value" id="scheduleCount">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="active-members">
+                <h3>
+                    <span class="material-symbols-outlined">event_note</span>
+                    Lịch học trong tuần
+                </h3>
+                <div class="faculty-list" id="scheduleList">
+                    <div class="faculty-item">
+                        <span>Chưa có dữ liệu</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Footer sẽ được inject bởi JS -->
+    <footer></footer>
+
+    <!-- AI Chat Widget -->
+    <div id="ai-chat-widget"></div>
+
+    <!-- Scripts -->
+    <script type="module">
+        import { Header } from '../../js/components/header.js';
+        import { Footer } from '../../js/components/footer.js';
+        import { AIChatWidget } from '../../js/components/chat-widget.js';
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            new Header();
+            new Footer();
+            new AIChatWidget();
+        });
+    </script>
+    <script type="module" src="./class-management.js"></script>
+
+</body>
+</html>
