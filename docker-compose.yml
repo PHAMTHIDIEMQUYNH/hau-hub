@@ -28,23 +28,16 @@ services:
       - mysql_data:/var/lib/mysql
     restart: unless-stopped
 
-  frontend:
-    image: nginx:alpine
-    volumes:
-      - "./HAU_SP_FE (2)/HAU_SP_FE:/usr/share/nginx/html"
-      - "./frontend-nginx.conf:/etc/nginx/conf.d/default.conf:ro"
-    restart: unless-stopped
-
   nginx:
     image: nginx:alpine
     ports:
       - "80:80"
     volumes:
       - ./nginx.conf:/etc/nginx/conf.d/default.conf
+      - "./HAU_SP_FE (2)/HAU_SP_FE:/usr/share/nginx/html"
     depends_on:
       - backend
       - ai-service
-      - frontend
     restart: unless-stopped
 
 volumes:
